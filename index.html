@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietAudit & SubClean Pro — Đối Soát Sao Kê Ngân Hàng & Lọc Phụ Đề Video Tự Động</title>
+<style>
+  :root { --bg:#070c18; --card:#10192e; --border:#22345a; --text:#eef4ff; --muted:#94a6cc; --green:#22c55e; --blue:#38bdf8; --amber:#f59e0b; }
+  * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); line-height:1.6; }
+  .hero { max-width:1100px; margin:0 auto; padding:42px 20px 24px; text-align:center; }
+  .pill { display:inline-block; background:rgba(56,189,248,.15); color:var(--blue); border:1px solid rgba(56,189,248,.4); padding:4px 14px; border-radius:999px; font-size:13px; font-weight:700; margin-bottom:12px; }
+  h1 { font-size:34px; margin:0 0 12px; color:#fff; }
+  .lead { color:var(--muted); max-width:740px; margin:0 auto 26px; font-size:16px; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 20px 60px; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:22px; align-items:start; }
+  @media(max-width:860px){ .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:22px; }
+  h2 { margin:0 0 14px; font-size:20px; color:#7dd3fc; }
+  textarea { width:100%; min-height:125px; background:#091020; color:#e2e8f0; border:1px solid var(--border); border-radius:10px; padding:12px; font-family:Consolas,monospace; font-size:13px; margin-bottom:12px; }
+  .btn { background:var(--green); color:#042a12; border:none; border-radius:10px; padding:12px 20px; font-weight:700; font-size:15px; cursor:pointer; }
+  .btn:hover { filter:brightness(1.08); }
+  .qr-card { background:#fff; color:#0f172a; border-radius:14px; padding:18px; text-align:center; }
+  .qr-card img { max-width:240px; width:100%; border-radius:10px; }
+  .tier-btns { display:flex; gap:8px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+  .tier { background:#e2e8f0; color:#0f172a; border:none; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
+  .tier.active { background:#0284c7; color:#fff; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }
+  th { background:#162342; }
+  .ok { color:#4ade80; font-weight:700; }
+  .warn { color:#fbbf24; font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <div class="pill">100% XỬ LÝ OFFLINE TRÊN TRÌNH DUYỆT · BẢO MẬT SAO KÊ TUYỆT ĐỐI</div>
+    <h1>VietAudit & SubClean Pro</h1>
+    <div class="lead">Bộ đôi công cụ tự động hóa cho Chủ Shop, Kế Toán & Creator MMO: Đối soát hàng nghìn dòng sao kê ngân hàng CSV khớp đơn hàng trong 1 giây & Làm sạch phụ đề SRT chống gậy bản quyền DMCA.</div>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="card">
+        <h2>Dùng Thử Ngay: Đối Soát Tự Động Đơn Hàng vs Sao Kê Ngân Hàng</h2>
+        <label style="font-size:13px;color:#94a6cc;">Danh sách Đơn hàng / Hóa đơn (`MãĐơn,KháchHàng,SốTiền`):</label>
+        <textarea id="inv_in">DH1001,Nguyen Van An,350000
+DH1002,Tran Thi Bich,520000
+DH1003,Le Hoang Nam,890000
+DH1004,Pham Minh Tuan,450000</textarea>
+
+        <label style="font-size:13px;color:#94a6cc;">Dòng tiền Sao kê Ngân hàng (`MãGD,NộiDungChuyểnKhoản,SốTiềnNhận`):</label>
+        <textarea id="tx_in">FT26351,NGUYEN VAN AN CK DH1001,350000
+FT26352,IBFT TRAN THI BICH THANH TOAN,520000
+FT26353,CK DH1003 LE HOANG NAM,840000</textarea>
+
+        <button class="btn" onclick="runAudit()">⚡ CHẠY ĐỐI SOÁT TỰ ĐỘNG NGAY</button>
+        <div id="audit_out"></div>
+      </div>
+
+      <div class="card">
+        <h2>Kích Hoạt Bản Pro Không Giới Hạn / Đặt Viết Tool Riêng</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-top:0;">Thanh toán chuyển khoản trực tiếp 24/7 qua <b>VietQR Napas — MB Bank</b> (Không qua trung gian, kích hoạt ngay lập tức):</p>
+        <div class="qr-card">
+          <div class="tier-btns">
+            <button class="tier active" id="t1" onclick="setTier(199000,'VIETAUDIT PRO', 't1')">Bản Pro Vĩnh Viễn (199k)</button>
+            <button class="tier" id="t2" onclick="setTier(499000,'DAT TOOL RIENG', 't2')">Đặt Tool Tự Động Hóa (499k)</button>
+          </div>
+          <img id="qr_img" src="https://img.vietqr.io/image/970422-8622091997-compact2.png?amount=199000&addInfo=VIETAUDIT%20PRO&accountName=THAN%20NHAN%20KIEN" alt="VietQR MB Bank 8622091997">
+          <div style="margin-top:10px;font-size:14px;">
+            <b>Ngân hàng:</b> MB Bank (Quân Đội)<br>
+            <b>Số tài khoản:</b> <span style="color:#0284c7;font-weight:800;font-size:16px;">8622091997</span><br>
+            <b>Chủ tài khoản:</b> <b>THAN NHAN KIEN</b><br>
+            <span id="amt_lbl" style="color:#16a34a;font-weight:700;">Số tiền: 199.000 VNĐ · Nội dung: VIETAUDIT PRO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+function setTier(amount, memo, btnId) {
+  document.querySelectorAll('.tier').forEach(b => b.classList.remove('active'));
+  document.getElementById(btnId).classList.add('active');
+  document.getElementById('qr_img').src =
+    `https://img.vietqr.io/image/970422-8622091997-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=THAN%20NHAN%20KIEN`;
+  document.getElementById('amt_lbl').textContent =
+    `Số tiền: ${amount.toLocaleString('vi-VN')} VNĐ · Nội dung: ${memo}`;
+}
+
+function runAudit() {
+  const invs = document.getElementById('inv_in').value.trim().split(/\r?\n/).filter(Boolean).map(l => {
+    const [id, cust, amt] = l.split(',');
+    return {id: (id||'').trim(), cust: (cust||'').trim(), amt: parseFloat(amt||0)};
+  });
+  const txs = document.getElementById('tx_in').value.trim().split(/\r?\n/).filter(Boolean).map(l => {
+    const [id, desc, amt] = l.split(',');
+    return {id: (id||'').trim(), desc: (desc||'').trim(), amt: parseFloat(amt||0), used: false};
+  });
+
+  const rows = invs.map(inv => {
+    let hit = txs.find(t => !t.used && t.desc.toLowerCase().includes(inv.id.toLowerCase()));
+    if (!hit) {
+      hit = txs.find(t => !t.used && Math.abs(t.amt - inv.amt) < 1 && t.desc.toLowerCase().includes(inv.cust.toLowerCase().split(' ').slice(-1)[0]));
+    }
+    if (!hit) return `<tr><td>${inv.id}</td><td>${inv.cust}</td><td>${inv.amt.toLocaleString()}đ</td><td class="warn">CHƯA THANH TOÁN</td></tr>`;
+    hit.used = true;
+    const diff = hit.amt - inv.amt;
+    const st = Math.abs(diff) < 1
+      ? `<span class="ok">✔ KHỚP ĐỦ (${hit.id})</span>`
+      : `<span class="warn">⚠ LỆCH ${diff.toLocaleString()}đ (${hit.id})</span>`;
+    return `<tr><td>${inv.id}</td><td>${inv.cust}</td><td>${inv.amt.toLocaleString()}đ</td><td>${st}</td></tr>`;
+  });
+
+  document.getElementById('audit_out').innerHTML =
+    `<table><tr><th>Mã Đơn</th><th>Khách</th><th>Phải Thu</th><th>Kết Quả Đối Soát</th></tr>${rows.join('')}</table>`;
+}
+runAudit();
+</script>
+</body>
+</html>
