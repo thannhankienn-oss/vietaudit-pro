@@ -102,15 +102,15 @@ Link mua hàng chính hãng giảm giá 50% ở phần mô tả.</textarea>
       </div>
 
       <div class="card">
-        <h2>Mở Khóa Bản Pro Không Giới Hạn / Đặt Viết Tool Theo Yêu Cầu</h2>
+        <h2>Mở Khóa Bản Pro Không Giới Hạn & Tải Bản PC Offline (.ZIP)</h2>
         <p style="font-size:13.5px;color:#cbd5e1;margin-top:0;">
-          Bản miễn phí hỗ trợ test nhanh tối đa 20 dòng/lần. Quét mã <b>VietQR Napas 24/7 — MB Bank</b> dưới đây để mở khóa không giới hạn số dòng & xuất file Excel hàng loạt (hoặc đặt viết script Python/Excel riêng):
+          Bản miễn phí hỗ trợ test nhanh tối đa 20 dòng/lần. Quét mã <b>VietQR Napas 24/7 — MB Bank</b> dưới đây để mở khóa không giới hạn số dòng ngay trên web hoặc <b>tải ngay bộ phần mềm PC Offline (.ZIP kèm mã nguồn chạy 1-Click)</b>:
         </p>
         <div class="qr-card">
           <div class="tier-btns">
-            <button class="tier active" id="t0" onclick="setTier(99000,'VIETAUDIT MINI','t0')">Gói Tháng (99k)</button>
-            <button class="tier" id="t1" onclick="setTier(199000,'VIETAUDIT PRO','t1')">Vĩnh Viễn (199k)</button>
-            <button class="tier" id="t2" onclick="setTier(499000,'DAT TOOL RIENG','t2')">Đặt Tool Riêng (499k)</button>
+            <button class="tier active" id="t0" onclick="setTier(99000,'VIETAUDIT MINI','t0')">Gói Tháng Web (99k)</button>
+            <button class="tier" id="t1" onclick="setTier(199000,'VIETAUDIT PRO','t1')">Vĩnh Viễn Web (199k)</button>
+            <button class="tier" id="t2" onclick="setTier(499000,'VIETAUDIT ENTERPRISE','t2')">Bản PC Offline .ZIP (499k)</button>
           </div>
           <img id="qr_img" src="https://img.vietqr.io/image/970422-8622091997-compact2.png?amount=99000&addInfo=VIETAUDIT%20MINI&accountName=THAN%20NHAN%20KIEN" alt="VietQR MB Bank 8622091997">
           <div style="margin-top:10px;font-size:14px;">
@@ -121,12 +121,16 @@ Link mua hàng chính hãng giảm giá 50% ở phần mô tả.</textarea>
           </div>
         </div>
         <div style="margin-top:14px;font-size:13px;color:#94a6cc;">
-          Sau khi chuyển khoản, nhập mã giao dịch ngân hàng (ví dụ <code>FT26...</code>) để mở khóa tức thì trên máy của bạn hoặc gửi yêu cầu đặt tool về <b>thannhankienn@gmail.com</b>:
+          Sau khi chuyển khoản, nhập mã giao dịch ngân hàng (ví dụ <code>FT26...</code>) để hệ thống <b>mở khóa tự động & hiện link tải file <code>VietAudit_Desktop_Enterprise_499k.zip</code> ngay lập tức 24/7</b> (hỗ trợ tùy chỉnh mẫu cột CSV riêng qua <b>thannhankienn@gmail.com</b>):
           <div style="display:flex;gap:8px;margin-top:8px;">
             <input type="text" id="tx_code" placeholder="Nhập mã GD ngân hàng (VD: FT26359...)" style="margin:0;">
-            <button class="btn" style="margin:0;white-space:nowrap;" onclick="activatePro()">Kích Hoạt</button>
+            <button class="btn" style="margin:0;white-space:nowrap;" onclick="activatePro()">Kích Hoạt & Tải</button>
           </div>
-          <div id="pro_msg" style="margin-top:6px;color:#4ade80;font-weight:700;"></div>
+          <div id="pro_msg" style="margin-top:8px;color:#4ade80;font-weight:700;"></div>
+          <div id="dl_box" style="display:none;margin-top:10px;padding:12px;background:#0b2318;border:1px solid #22c55e;border-radius:10px;">
+            <div style="color:#86efac;font-weight:700;margin-bottom:6px;">📦 Bộ Phần Mềm Doanh Nghiệp Offline PC (Windows/Mac + Full Source):</div>
+            <a id="dl_zip_link" href="./VietAudit_Desktop_Enterprise_499k.zip" download="VietAudit_Desktop_Enterprise_499k.zip" style="display:inline-block;background:#22c55e;color:#042a12;text-decoration:none;font-weight:800;padding:9px 15px;border-radius:8px;font-size:13.5px;">⬇ TẢI NGAY VietAudit_Desktop_Enterprise_499k.zip</a>
+          </div>
         </div>
       </div>
     </div>
@@ -134,6 +138,7 @@ Link mua hàng chính hãng giảm giá 50% ở phần mô tả.</textarea>
 
 <script>
 let isProUnlocked = localStorage.getItem('vietaudit_pro') === '1';
+let selectedAmount = 99000;
 let lastRows = [];
 
 function switchTool(name) {
@@ -144,6 +149,7 @@ function switchTool(name) {
 }
 
 function setTier(amount, memo, btnId) {
+  selectedAmount = amount;
   document.querySelectorAll('.tier').forEach(b => b.classList.remove('active'));
   document.getElementById(btnId).classList.add('active');
   document.getElementById('qr_img').src =
@@ -160,7 +166,16 @@ function activatePro() {
   }
   isProUnlocked = true;
   localStorage.setItem('vietaudit_pro', '1');
-  document.getElementById('pro_msg').textContent = '✔ Đã kích hoạt chế độ Pro Không Giới Hạn cho mã GD ' + code + '!';
+  if (selectedAmount === 499000) {
+    localStorage.setItem('vietaudit_enterprise', '1');
+    document.getElementById('pro_msg').textContent = '✔ Đã kích hoạt Gói Doanh Nghiệp 499k (Mã GD: ' + code + '). Bấm nút dưới để tải trọn bộ phần mềm Offline PC (.ZIP):';
+    document.getElementById('dl_box').style.display = 'block';
+  } else {
+    document.getElementById('pro_msg').textContent = '✔ Đã kích hoạt chế độ Web Pro Không Giới Hạn cho mã GD ' + code + '! (Chọn tab 499k nếu bạn mua gói tải bộ phần mềm PC .ZIP)';
+    if (localStorage.getItem('vietaudit_enterprise') === '1') {
+      document.getElementById('dl_box').style.display = 'block';
+    }
+  }
 }
 
 function runAudit() {
