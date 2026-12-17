@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thannhankienn-oss.github.io/vietaudit-pro/sitemap.xml
